@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /documents/{document} {
+      // Allow users to read and write only their own documents
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
+      // Allow users to create documents if they set themselves as the owner
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+    }
+  }
+}
