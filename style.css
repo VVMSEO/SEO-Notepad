@@ -240,12 +240,10 @@ body {
     overflow-y: auto;
     position: relative;
     display: flex;
-    justify-content: center;
 }
 
 .editor {
     width: 100%;
-    max-width: 800px;
     padding: 40px;
     min-height: 100%;
     outline: none;
@@ -253,7 +251,6 @@ body {
     font-size: 1rem;
     line-height: 1.6;
     background-color: var(--sidebar-bg);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
 
 textarea.editor {
